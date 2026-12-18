@@ -1,1 +1,123 @@
-/* hi */
+#gpa-calculator {
+    margin: 25px auto 10px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 85%;
+    max-width: 800px;
+}
+
+#course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.course-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.course-row input[type="text"],
+.course-row select {
+    padding: 10px 14px;
+    border: 3px solid rgb(75, 64, 48);
+    border-radius: 10px;
+    font-size: large;
+    font-family: inherit;
+    background-color: rgb(255, 246, 235);
+    color: rgb(75, 64, 48);
+    outline: none;
+}
+
+.course-row input[type="text"]::placeholder {
+    color: rgba(75, 64, 48, 0.55);
+}
+
+.course-row input[type="text"]:focus,
+.course-row select:focus {
+    background-color: #ffffff;
+}
+
+.course-row .class-name {
+    flex: 2;
+    min-width: 180px;
+}
+
+.course-row .grade-select,
+.course-row .credit-select {
+    flex: 1;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+#gpa-calculator button {
+    padding: 10px 18px;
+    border: 3px solid rgb(75, 64, 48);
+    border-radius: 10px;
+    font-size: large;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+#gpa-calculator button:active {
+    transform: scale(0.97);
+}
+
+.remove-btn {
+    background-color: rgb(255, 215, 200);
+    color: rgb(75, 64, 48);
+    padding: 10px 15px !important;
+}
+
+.remove-btn:hover {
+    background-color: rgb(235, 140, 125);
+}
+
+.calc-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+#add-course-btn {
+    background-color: rgb(255, 246, 235);
+    color: rgb(75, 64, 48);
+}
+
+#add-course-btn:hover {
+    background-color: rgb(245, 218, 185);
+}
+
+#calculate-btn {
+    background-color: rgb(75, 64, 48);
+    color: rgb(255, 233, 205);
+}
+
+#calculate-btn:hover {
+    background-color: rgb(98, 84, 64);
+}
+
+#result-display {
+    margin-top: 10px;
+    padding: 16px;
+    border: 4px solid rgb(75, 64, 48);
+    border-radius: 10px;
+    background-color: rgb(255, 246, 235);
+}
+
+#result-display h2 {
+    margin: 0;
+    font-size: x-large;
+}
+
+#gpa-output {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+}
