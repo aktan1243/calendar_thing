@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Blank boxes before the 1st of the month
         for (let i = 0; i < firstDayIndex; i++) {
-            html += `<div style="border:1px solid rgb(184, 169, 146); min-height:80px; background:rgb(255, 233, 205);;"></div>`;
+            html += `<div style="border:1px solid rgb(177, 162, 137); min-height:80px; background:rgb(255, 233, 205);;"></div>`;
         }
 
         // Boxes for each day of the month

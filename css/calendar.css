@@ -3,10 +3,20 @@ hr {
 }
 .calendar, p {
     width: 50%;
-    margin-inline: auto;
+    margin-left: 25%;
 }
 button {
     border: 2px solid rgb(75, 64, 48);
     border-radius: 15px;
     background-color: rgb(255, 233, 205);
+}
+.thing1 {
+    border: 3px solid rgb(75, 64, 48);
+    border-radius: 15px;
+    margin-left: 1%;
+    margin-top: 5%;
+    width: 24%;
+}
+.calendar-container {
+    display: flex;
 }
