@@ -10,13 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateModeAndCalculate() {
         const isWeighted = gpaMode.value === "weighted";
 
-        // Show or hide the On-Level/Honors/AP dropdowns across all rows
         gpaCalculator.classList.toggle("weighted-mode", isWeighted);
 
-        // Update the heading text
         gpaTypeText.textContent = isWeighted ? "Weighted GPA" : "Unweighted GPA";
 
-        // Calculate GPA
         const rows = document.querySelectorAll(".course-row");
         let totalQualityPoints = 0;
         let totalCredits = 0;

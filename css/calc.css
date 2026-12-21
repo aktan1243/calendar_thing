@@ -75,7 +75,6 @@
     min-width: 150px;
 }
 
-/* Hide class level dropdown in Unweighted mode, show it in Weighted mode */
 .course-row .level-select {
     display: none;
 }
