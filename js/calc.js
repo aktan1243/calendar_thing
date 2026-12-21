@@ -6,6 +6,37 @@ document.addEventListener("DOMContentLoaded", () => {
     const gpaMode = document.getElementById("gpa-mode");
     const gpaTypeText = document.getElementById("gpa-type-text");
 
+    function updateLabelAndCalculate() {
+        const rows = document.querySelectorAll(".course-row");
+        const isWeighted = gpaMode.value === "weighted";
+        
+        gpaTypeText.textContent = isWeighted ? "Weighted GPA" : "Unweighted GPA";
+
+        let totalQualityPoints = 0;
+        let totalCredits = 0;
+
+        rows.forEach((row) => {
+            const gradeValue = row.querySelector(".grade-select").value;
+            const weightBump = parseFloat(row.querySelector(".level-select").value);
+            const creditValue = parseFloat(row.querySelector(".credit-select").value);
+
+            if (gradeValue !== "") {
+                const points = parseFloat(gradeValue);
+                const finalPoints = (isWeighted && points >= 2.0) ? points + weightBump : points;
+                totalQualityPoints += finalPoints * creditValue;
+                totalCredits += creditValue;
+            }
+        });
+
+        if (totalCredits === 0) {
+            gpaOutput.textContent = "0.00";
+            return;
+        }
+
+        const finalGPA = totalQualityPoints / totalCredits;
+        gpaOutput.textContent = finalGPA.toFixed(2);
+    }
+
     addCourseBtn.addEventListener("click", () => {
         const newRow = document.createElement("div");
         newRow.classList.add("course-row");
@@ -55,35 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    calculateBtn.addEventListener("click", () => {
-        const rows = document.querySelectorAll(".course-row");
-        const isWeighted = gpaMode.value === "weighted";
-        gpaTypeText.textContent = isWeighted ? "Weighted GPA" : "Unweighted GPA";
-
-        let totalQualityPoints = 0;
-        let totalCredits = 0;
-
-        rows.forEach((row) => {
-            const gradeValue = row.querySelector(".grade-select").value;
-            const weightBump = parseFloat(row.querySelector(".level-select").value);
-            const creditValue = parseFloat(row.querySelector(".credit-select").value);
-
-            if (gradeValue !== "") {
-                const points = parseFloat(gradeValue);
-                const finalPoints = (isWeighted && points >= 2.0) ? points + weightBump : points;
-                totalQualityPoints += finalPoints * creditValue;
-                totalCredits += creditValue;
-            }
-        });
-
-        if (totalCredits === 0) {
-            gpaOutput.textContent = "0.00";
-            return;
-        }
-
-        const finalGPA = totalQualityPoints / totalCredits;
-        gpaOutput.textContent = finalGPA.toFixed(2);
-    });
-
-    gpaMode.addEventListener("change", () => calculateBtn.click());
+    calculateBtn.addEventListener("click", updateLabelAndCalculate);
+    gpaMode.addEventListener("change", updateLabelAndCalculate);
 });
