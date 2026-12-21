@@ -33,6 +33,12 @@
                             <div class="course-row">
                                 <input type="text" placeholder="Class Name (e.g. Hon Biology)" class="class-name">
                                 
+                                <select class="level-select">
+                                    <option value="0.0" selected>On-Level</option>
+                                    <option value="1.0">Honors</option>
+                                    <option value="1.0">AP</option>
+                                </select>
+
                                 <select class="grade-select">
                                     <option value="">-- Grade --</option>
                                     <option value="4.0">A (89.5 - 100)</option>
@@ -57,7 +63,12 @@
                         </div>
 
                         <div id="result-display">
-                            <h2>Unweighted GPA: <span id="gpa-output">0.00</span></h2>
+                            <select id="gpa-mode">
+                                <option value="unweighted" selected>Unweighted GPA</option>
+                                <option value="weighted">Weighted GPA</option>
+                            </select>
+
+                            <h2><span id="gpa-type-text">Unweighted GPA</span>: <span id="gpa-output">0.00</span></h2>
                         </div>
                     </div>
                     <!-- End of GPA Calculator Section for now-->

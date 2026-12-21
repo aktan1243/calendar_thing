@@ -121,3 +121,28 @@
     text-decoration: underline;
     text-decoration-thickness: 3px;
 }
+
+.course-row .level-select {
+    flex: 1;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+#gpa-mode {
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border: 3px solid rgb(75, 64, 48);
+    border-radius: 10px;
+    font-size: large;
+    font-family: inherit;
+    font-weight: bold;
+    background-color: rgb(255, 233, 205);
+    color: rgb(75, 64, 48);
+    cursor: pointer;
+    outline: none;
+}
+
+#gpa-mode:hover,
+#gpa-mode:focus {
+    background-color: #ffffff;
+}
