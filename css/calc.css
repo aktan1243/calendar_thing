@@ -35,7 +35,6 @@
     transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Custom dropdown styling with clean chevron arrow */
 .course-row select,
 #gpa-mode {
     appearance: none;
@@ -74,6 +73,15 @@
 .course-row .credit-select {
     flex: 1;
     min-width: 150px;
+}
+
+/* Hide class level dropdown in Unweighted mode, show it in Weighted mode */
+.course-row .level-select {
+    display: none;
+}
+
+#gpa-calculator.weighted-mode .course-row .level-select {
+    display: block;
 }
 
 #gpa-calculator button {

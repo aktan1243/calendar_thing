@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const gpaCalculator = document.getElementById("gpa-calculator");
     const courseList = document.getElementById("course-list");
     const addCourseBtn = document.getElementById("add-course-btn");
     const calculateBtn = document.getElementById("calculate-btn");
@@ -6,12 +7,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const gpaMode = document.getElementById("gpa-mode");
     const gpaTypeText = document.getElementById("gpa-type-text");
 
-    function updateLabelAndCalculate() {
-        const rows = document.querySelectorAll(".course-row");
+    function updateModeAndCalculate() {
         const isWeighted = gpaMode.value === "weighted";
-        
+
+        // Show or hide the On-Level/Honors/AP dropdowns across all rows
+        gpaCalculator.classList.toggle("weighted-mode", isWeighted);
+
+        // Update the heading text
         gpaTypeText.textContent = isWeighted ? "Weighted GPA" : "Unweighted GPA";
 
+        // Calculate GPA
+        const rows = document.querySelectorAll(".course-row");
         let totalQualityPoints = 0;
         let totalCredits = 0;
 
@@ -86,6 +92,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    calculateBtn.addEventListener("click", updateLabelAndCalculate);
-    gpaMode.addEventListener("change", updateLabelAndCalculate);
+    calculateBtn.addEventListener("click", updateModeAndCalculate);
+    gpaMode.addEventListener("change", updateModeAndCalculate);
 });
