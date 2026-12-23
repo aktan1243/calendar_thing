@@ -1,3 +1,13 @@
+import { db } from "./firebase.js";
+
+import {
+    collection,
+    addDoc,
+    onSnapshot,
+    deleteDoc,
+    doc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 document.addEventListener('DOMContentLoaded', function () {
     const calendarEl = document.getElementById('calendar');
     let currentDate = new Date();
@@ -6,12 +16,36 @@ document.addEventListener('DOMContentLoaded', function () {
     eventEditor.style.transition = "transform 0.1s ease-out";
 
     // Sample events (uses YYYY-MM-DD format)
-    let events = [
+    /*let events = [
         { id: crypto.randomUUID(), date: '2026-12-25', title: 'christmas' },
         { id: crypto.randomUUID(), date: '2026-05-15', title: 'qwertyuiopasdfghjklzxcvbnm' },
         { id: crypto.randomUUID(), date: '2026-12-25', title: 'hey its me' },
         { id: crypto.randomUUID(), date: '2026-12-25', title: 'mcverity' }
+    ];*/
+
+
+    const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
     ];
+
+    const eventsRef = collection(db, "events1");
+    let events = [];
+
+    onSnapshot(eventsRef, (snapshot) => {
+        events = [];
+        snapshot.forEach((document) => {
+            events.push({
+                id: document.id,
+                ...document.data()
+            });
+        });
+
+        renderCalendar();
+        renderEventList();
+        eventMenu();
+    });
+
     let selectedDay = null;
 
     function getColorFromTitle(title) {
@@ -25,7 +59,23 @@ document.addEventListener('DOMContentLoaded', function () {
         return `hsl(${hue}, 50%, 70%)`;
     }
 
-    function addEvent() {
+
+    async function addEvent() {
+        let title = document.getElementById("eventName").value;
+        if (title && title.trim() !== '') {
+            await addDoc(collection(db, "events1"), {
+                date: selectedDay,
+                eventid: crypto.randomUUID(),
+                title: title.trim()
+            });
+            renderCalendar();
+            renderEventList();
+            eventMenu();
+        }
+        document.getElementById("eventName").value = "";
+    }
+
+    /*function addEvent() {
         let title = document.getElementById("eventName").value;
         if (title && title.trim() !== '') {
             events.push({ id: crypto.randomUUID(), date: selectedDay, title: title.trim() });
@@ -34,7 +84,8 @@ document.addEventListener('DOMContentLoaded', function () {
             eventMenu();
         }
         document.getElementById("eventName").value = "";
-    }
+    }*/
+
     function confirmClear() {
         document.getElementById("clearEventBtn").style.display = "none";
         document.getElementById("confirmClearBtn").style.display = "inline";
@@ -48,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
         eventMenu();
         }, 2000);
     }
-    function clearDayEvents() {
+    /*function clearDayEvents() {
         events = events.filter(e => e.date !== selectedDay);
 
         document.getElementById("clearEventBtn").style.display = "inline";
@@ -57,7 +108,24 @@ document.addEventListener('DOMContentLoaded', function () {
         renderCalendar();
         renderEventList();
         eventMenu();
+    }*/
+
+    async function clearDayEvents() {
+        const eventsToDelete = events.filter(
+            e => e.date === selectedDay
+        );
+    
+        await Promise.all(
+            eventsToDelete.map(e =>
+                deleteDoc(doc(db, "events1", e.id))
+            )
+        );
+    
+        document.getElementById("clearEventBtn").style.display = "inline";
+        document.getElementById("confirmClearBtn").style.display = "none";
     }
+
+    
 
     function addEventMenu() {
         document.getElementById("viewWrap").classList.add("show-view2");
@@ -77,10 +145,24 @@ document.addEventListener('DOMContentLoaded', function () {
         returnToEventList();
     });
 
-    function handleDeleteClick(e) {
+    async function handleDeleteClick(e) {
+        console.log(e.target.dataset);
+        if (e.target.classList.contains("deleteBtn")) {
+            await deleteDoc(doc(db, "events1", e.target.dataset.id));
+        
+            renderCalendar();
+            renderEventList();
+            if (selectedDay) {
+                eventMenu(); // Only refresh the side panel if a day is currently open
+            }
+        }
+        
+    }
+
+    /*function handleDeleteClick(e) {
         if (e.target.classList.contains("deleteBtn")) {
             // Keep it as a string (NO Number() wrapper!)
-            const idToDelete = e.target.dataset.id;
+            const idToDelete = e.target.dataset.eventid;
     
             events = events.filter(ev => ev.id !== idToDelete);
     
@@ -90,13 +172,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 eventMenu(); // Only refresh the side panel if a day is currently open
             }
         }
-    }
+    }*/
     
     document.getElementById("currentDayEventList").addEventListener("click", handleDeleteClick);
     document.getElementById("eventlist").addEventListener("click", handleDeleteClick);
 
 
     function eventMenu() {
+        if (!selectedDay) {
+            return;
+        }
+
         const dateObj = new Date(selectedDay + "T00:00:00");
         document.getElementById("currentDay").innerHTML = dateObj.toLocaleDateString("en-US", { weekday: "long" }) + ", " +  monthNames[selectedDay.slice(5, 7)-1] + " " + selectedDay.slice(8, 10) + ", " + selectedDay.slice(0, 4);
 
@@ -107,7 +193,7 @@ document.addEventListener('DOMContentLoaded', function () {
         for (let k=0; k<currentDayEvents.length; k++) {
             const ev = currentDayEvents[k];
             const eventDate = monthNames[currentDayEvents[k].date.slice(5, 7)-1].slice(0,3) + " " + currentDayEvents[k].date.slice(8, 10) + ", " + currentDayEvents[k].date.slice(0, 4);
-            eventLine = `
+            let eventLine = `
             <li class="eventRow" style="border-bottom: 2px solid ${getColorFromTitle(currentDayEvents[k].title)};">
                 <span class="eventTitle">${currentDayEvents[k].title}</span>
                 <span class="eventDate">${eventDate}</span>
@@ -121,11 +207,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         currentDayEventList.innerHTML = currentDayEventListContent;
     }
-
-    const monthNames = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
-    ];
 
     function renderCalendar() {
         const year = currentDate.getFullYear();
@@ -212,8 +293,8 @@ document.addEventListener('DOMContentLoaded', function () {
         let eventListContent = "";
         events.sort((a, b) => a.date.localeCompare(b.date));
         for (let i=0; i<events.length; i++) {
-            eventDate = monthNames[events[i].date.slice(5, 7)-1].slice(0,3) + " " + events[i].date.slice(8, 10) + ", " + events[i].date.slice(0, 4);
-            eventLine = `
+            let eventDate = monthNames[events[i].date.slice(5, 7)-1].slice(0,3) + " " + events[i].date.slice(8, 10) + ", " + events[i].date.slice(0, 4);
+            let eventLine = `
             <li class="eventRow" style="border-bottom: 2px solid ${getColorFromTitle(events[i].title)};">
                 <span class="eventTitle">${events[i].title}</span>
                 <span class="eventDate">${eventDate}</span>
