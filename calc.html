@@ -26,13 +26,19 @@
                 <div class="textBox">
                     <p>and this is the calculator thing</p>
 
-                    <!-- Wootton / MCPS Unweighted GPA Calculator Thingy-->
+                    <!-- Wootton / MCPS GPA Calculator Thingy-->
                     <div id="gpa-calculator">
                         <div id="course-list">
                             <!-- First Course Row -->
                             <div class="course-row">
                                 <input type="text" placeholder="Class Name (e.g. Hon Biology)" class="class-name">
                                 
+                                <select class="level-select">
+                                    <option value="0.0" selected>On-Level</option>
+                                    <option value="1.0">Honors</option>
+                                    <option value="1.0">AP</option>
+                                </select>
+
                                 <select class="grade-select">
                                     <option value="">-- Grade --</option>
                                     <option value="4.0">A (89.5 - 100)</option>
@@ -57,7 +63,15 @@
                         </div>
 
                         <div id="result-display">
-                            <h2>Unweighted GPA: <span id="gpa-output">0.00</span></h2>
+                            <div class="result-top">
+                                <label for="gpa-mode">GPA Type:</label>
+                                <select id="gpa-mode">
+                                    <option value="unweighted" selected>Unweighted</option>
+                                    <option value="weighted">Weighted</option>
+                                </select>
+                            </div>
+
+                            <h2><span id="gpa-type-text">Unweighted GPA</span>: <span id="gpa-output">0.00</span></h2>
                         </div>
                     </div>
                     <!-- End of GPA Calculator Section for now-->

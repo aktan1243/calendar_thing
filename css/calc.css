@@ -22,7 +22,8 @@
 }
 
 .course-row input[type="text"],
-.course-row select {
+.course-row select,
+#gpa-mode {
     padding: 10px 14px;
     border: 3px solid rgb(75, 64, 48);
     border-radius: 10px;
@@ -31,6 +32,24 @@
     background-color: rgb(255, 246, 235);
     color: rgb(75, 64, 48);
     outline: none;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.course-row select,
+#gpa-mode {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='rgb(75,64,48)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+}
+
+.course-row select:hover,
+#gpa-mode:hover {
+    background-color: rgb(250, 236, 218);
 }
 
 .course-row input[type="text"]::placeholder {
@@ -38,8 +57,10 @@
 }
 
 .course-row input[type="text"]:focus,
-.course-row select:focus {
+.course-row select:focus,
+#gpa-mode:focus {
     background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(75, 64, 48, 0.18);
 }
 
 .course-row .class-name {
@@ -47,11 +68,19 @@
     min-width: 180px;
 }
 
+.course-row .level-select,
 .course-row .grade-select,
 .course-row .credit-select {
     flex: 1;
     min-width: 150px;
-    cursor: pointer;
+}
+
+.course-row .level-select {
+    display: none;
+}
+
+#gpa-calculator.weighted-mode .course-row .level-select {
+    display: block;
 }
 
 #gpa-calculator button {
@@ -106,10 +135,29 @@
 
 #result-display {
     margin-top: 10px;
-    padding: 16px;
+    padding: 18px;
     border: 4px solid rgb(75, 64, 48);
     border-radius: 10px;
     background-color: rgb(255, 246, 235);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.result-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: large;
+    font-weight: bold;
+    color: rgb(75, 64, 48);
+}
+
+#gpa-mode {
+    padding: 7px 36px 7px 14px;
+    font-weight: bold;
+    background-color: rgb(255, 233, 205);
 }
 
 #result-display h2 {
